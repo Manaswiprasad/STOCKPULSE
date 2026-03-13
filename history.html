@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockPulse | Price History</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+
+<body>
+    <div id="loading-overlay" class="overlay">
+        <div class="logo-icon">
+            <div class="logo-inner"></div>
+        </div>
+        <h2>INITIALIZING GRAVITY SYSTEMS...</h2>
+    </div>
+
+    <canvas id="space-canvas"></canvas>
+
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <div class="logo-inner"></div>
+                </div>
+                <h1>STOCK PULSE</h1>
+            </div>
+            <div id="backend-indicator" class="live-badge">
+                <div class="dot"></div> GRAVITY FREE · LIVE
+            </div>
+            <div class="nav-links">
+                <a href="index.html">DASHBOARD</a>
+                <a href="history.html" class="active">HISTORY</a>
+                <a href="#health">HEALTH</a>
+            </div>
+            <div id="clock" class="clock">00:00:00</div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2 class="page-title">PRICE HISTORY</h2>
+
+        <div class="card history-filters fadeInUp">
+            <div class="filter-group">
+                <label>SYMBOL</label>
+                <select id="history-symbol" class="filter-input">
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>FROM DATE</label>
+                <input type="date" class="filter-input" id="history-from">
+            </div>
+            <div class="filter-group">
+                <label>TO DATE</label>
+                <input type="date" class="filter-input" id="history-to">
+            </div>
+            <div class="filter-group">
+                <label>LIMIT</label>
+                <select id="history-limit" class="filter-input">
+                    <option>50</option>
+                    <option>100</option>
+                    <option>500</option>
+                </select>
+            </div>
+            <button id="history-fetch" class="btn">FETCH HISTORY</button>
+        </div>
+
+        <div class="stats-row">
+            <div class="card stat-card fadeInUp">
+                <div class="stat-label">Highest Price</div>
+                <div class="stat-value" id="hist-high">$0.00</div>
+            </div>
+            <div class="card stat-card fadeInUp">
+                <div class="stat-label">Lowest Price</div>
+                <div class="stat-value" id="hist-low">$0.00</div>
+            </div>
+            <div class="card stat-card fadeInUp">
+                <div class="stat-label">Average Price</div>
+                <div class="stat-value" id="hist-avg">$0.00</div>
+            </div>
+            <div class="card stat-card fadeInUp">
+                <div class="stat-label">Total Records</div>
+                <div class="stat-value" id="hist-count">0</div>
+            </div>
+        </div>
+
+        <div class="card chart-card fadeInUp" style="margin-bottom: 30px;">
+            <div class="chart-area" style="padding-top: 20px;">
+                <svg class="svg-chart" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="rgba(180,79,255,0.4)" />
+                            <stop offset="100%" stop-color="rgba(0,255,204,0.0)" />
+                        </linearGradient>
+                    </defs>
+                    <path id="history-chart-path" class="chart-path" style="fill: url(#areaGradient); stroke-width: 1;"
+                        d="" />
+                </svg>
+            </div>
+        </div>
+
+        <table class="card stock-table fadeInUp">
+            <thead>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Symbol</th>
+                    <th>Price</th>
+                    <th>Source</th>
+                </tr>
+            </thead>
+            <tbody id="history-tbody">
+                <!-- Rows Generated via JS -->
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            STOCKPULSE &middot; POWERED BY SPRING BOOT &middot; REDIS &middot; MYSQL
+        </div>
+    </footer>
+
+    <script src="assets/app.js"></script>
+</body>
+
+</html>

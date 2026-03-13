@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockPulse | Anti-Gravity Stock Monitoring</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="loading-overlay" class="overlay">
+    <div class="logo-icon"><div class="logo-inner"></div></div>
+    <h2>INITIALIZING GRAVITY SYSTEMS...</h2>
+  </div>
+
+  <canvas id="space-canvas"></canvas>
+
+  <header class="header">
+    <div class="container header-container">
+      <div class="logo-area">
+        <div class="logo-icon"><div class="logo-inner"></div></div>
+        <h1>STOCK PULSE</h1>
+      </div>
+      <div id="backend-indicator" class="live-badge">
+        <div class="dot"></div> GRAVITY FREE · LIVE
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="active">DASHBOARD</a>
+        <a href="history.html">HISTORY</a>
+        <a href="#health">HEALTH</a>
+      </div>
+      <div id="clock" class="clock">00:00:00</div>
+    </div>
+  </header>
+
+  <div class="ticker-strip">
+    <div class="ticker-content" id="ticker-content">
+      <!-- Ticker Items Generated via JS -->
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats-row">
+      <div class="card stat-card fadeInUp">
+        <div class="stat-label">Stocks Tracked</div>
+        <div class="stat-value" id="stat-tracked">7</div>
+      </div>
+      <div class="card stat-card fadeInUp">
+        <div class="stat-label">Updates / Min</div>
+        <div class="stat-value" id="stat-updates">0</div>
+      </div>
+      <div class="card stat-card fadeInUp">
+        <div class="stat-label">Cache Hit Rate</div>
+        <div class="stat-value" id="stat-cache">98.5%</div>
+      </div>
+      <div class="card stat-card fadeInUp">
+        <div class="stat-label">Avg Latency</div>
+        <div class="stat-value" id="stat-latency">3.2ms</div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <div class="left-col">
+        <div class="card chart-card fadeInUp">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">AAPL / USD</div>
+              <div class="chart-price" id="main-chart-price">$0.00</div>
+            </div>
+            <div class="chart-filters">
+              <button class="btn">1H</button>
+              <button class="btn">6H</button>
+              <button class="btn">1D</button>
+            </div>
+          </div>
+          <div class="chart-area">
+            <svg class="svg-chart" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path id="main-chart-path" class="chart-path" d="M0 50 L100 50" />
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="right-col">
+        <div class="card movers-card fadeInUp">
+          <h3>TOP MOVERS</h3>
+          <div class="mover-list" id="movers-list">
+            <!-- Movers Generated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <table class="card stock-table fadeInUp">
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Trend</th>
+          <th>Price</th>
+          <th>Change %</th>
+          <th>High</th>
+          <th>Low</th>
+          <th>Source</th>
+          <th>Updated</th>
+        </tr>
+      </thead>
+      <tbody id="stock-tbody">
+        <!-- Rows Generated via JS -->
+      </tbody>
+    </table>
+
+    <div class="system-status" id="health">
+      <div class="card status-card fadeInUp">
+        <div class="status-dot" id="redis-dot"></div>
+        <div class="status-info">
+          <span class="status-name">REDIS CLUSTER</span>
+          <span class="status-val" id="redis-status">CONNECTING...</span>
+        </div>
+      </div>
+      <div class="card status-card fadeInUp">
+        <div class="status-dot" id="mysql-dot"></div>
+        <div class="status-info">
+          <span class="status-name">MYSQL DB</span>
+          <span class="status-val" id="mysql-status">CONNECTING...</span>
+        </div>
+      </div>
+      <div class="card status-card fadeInUp">
+        <div class="status-dot" id="api-dot"></div>
+        <div class="status-info">
+          <span class="status-name">API FEED</span>
+          <span class="status-val" id="api-status">SIMULATED</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      STOCKPULSE &middot; POWERED BY SPRING BOOT &middot; REDIS &middot; MYSQL
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
